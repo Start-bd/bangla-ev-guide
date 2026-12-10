@@ -1,14 +1,14 @@
 diff --git a/src/createStartHandler.ts b/src/createStartHandler.ts
-index 5c340d9..0000000 100644
+index 4c3ba81..0000000 100644
 --- a/src/createStartHandler.ts
 +++ b/src/createStartHandler.ts
-@@ -801,6 +801,15 @@ export function createStartHandler<TRegister = Register>(
-       request.signal.throwIfAborted()
-       responseOwnsCleanup = response.serverSsrCleanup === 'stream'
-       return response.response
+@@ -817,6 +817,15 @@ export function createStartHandler<TRegister = Register>(
+       signal.throwIfAborted()
+       responseOwnsCleanup = result.serverSsrCleanup === 'stream'
+       return result.response
 +    } catch (err) {
 +      // A disconnected client is expected and must not become an unhandled 500.
-+      if (request.signal.aborted && err === request.signal.reason) {
++      if (signal.aborted && err === signal.reason) {
 +        return new Response(null, {
 +          status: 499,
 +          statusText: 'Client Closed Request',
@@ -19,19 +19,19 @@ index 5c340d9..0000000 100644
        if (router?.serverSsr && !responseOwnsCleanup) {
          // Clean up router SSR state if it was set up but won't be cleaned up by the callback
 diff --git a/dist/esm/createStartHandler.js b/dist/esm/createStartHandler.js
-index 2c7d8da..0000000 100644
+index c0a91b9..0000000 100644
 --- a/dist/esm/createStartHandler.js
 +++ b/dist/esm/createStartHandler.js
-@@ -430,6 +430,12 @@ function createStartHandler(cbOrOptions) {
- 			request.signal.throwIfAborted();
- 			responseOwnsCleanup = response.serverSsrCleanup === "stream";
- 			return response.response;
+@@ -419,6 +419,12 @@ function createStartHandler(cbOrOptions) {
+ 			signal.throwIfAborted();
+ 			responseOwnsCleanup = result.serverSsrCleanup === "stream";
+ 			return result.response;
 +		} catch (err) {
-+			if (request.signal.aborted && err === request.signal.reason) return new Response(null, {
++			if (signal.aborted && err === signal.reason) return new Response(null, {
 +				status: 499,
 +				statusText: "Client Closed Request"
 +			});
 +			throw err;
  		} finally {
  			if (router?.serverSsr && !responseOwnsCleanup) router.serverSsr.cleanup();
- 			router = null;
+ 		}
