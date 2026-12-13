@@ -25,6 +25,19 @@ export const GTAG_BOOTSTRAP = [
   "gtag('config', 'G-HQRD29M3GS');",
 ].join("");
 
+/**
+ * Inline script that injects gtag.js after the window "load" event (plus a short
+ * idle delay), so analytics never delays the page's own rendering or scripts.
+ */
+export const GTAG_DEFERRED_LOADER = [
+  "(function(){",
+  "function l(){var s=document.createElement('script');s.async=true;",
+  "s.src='https://www.googletagmanager.com/gtag/js?id=G-HQRD29M3GS';document.head.appendChild(s);}",
+  "function d(){if('requestIdleCallback' in window){requestIdleCallback(l,{timeout:3000});}else{setTimeout(l,1500);}}",
+  "if(document.readyState==='complete'){d();}else{window.addEventListener('load',d,{once:true});}",
+  "})();",
+].join("");
+
 export function readConsent(): ConsentChoice | null {
   try {
     const v = window.localStorage.getItem(CONSENT_STORAGE_KEY);

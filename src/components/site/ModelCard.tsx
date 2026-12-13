@@ -53,7 +53,9 @@ const warnedSlugs = new Set<string>();
 function warnFallback(slug: string, brand: string, model: string) {
   if (warnedSlugs.has(slug)) return;
   warnedSlugs.add(slug);
-  ssrLog.error(
+  // A missing photo is expected for some models and handled with a placeholder,
+  // so it is a warning, not an error (errors fail Lighthouse "Best Practices").
+  ssrLog.warn(
     { scope: "model-card", event: "fallback_image_used", slug, brand, model },
     new Error(
       `ModelCard has no srcset image for slug "${slug}" — falling back to placeholder icon`,

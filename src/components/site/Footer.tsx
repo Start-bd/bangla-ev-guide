@@ -48,9 +48,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-70">
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-70">
             BYD মডেল
-          </h4>
+          </h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link to="/byd/$slug" params={{ slug: "seal" }} className="hover:text-primary">
@@ -76,7 +76,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-70">তথ্য</h4>
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-70">তথ্য</h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link to="/about" className="hover:text-primary">
@@ -107,9 +107,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-70">
+          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider opacity-70">
             যোগাযোগ
-          </h4>
+          </h3>
           <ul className="space-y-2 text-sm">
             <li>
               <Link to="/about" className="hover:text-primary">
