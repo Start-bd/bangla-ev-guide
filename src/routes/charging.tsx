@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Zap, Home, MapPin } from "lucide-react";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
-import chargingHero from "@/assets/pages/charging-hero.jpg";
-import bikesGuide from "@/assets/guides/electric-bikes-bangladesh.jpg";
+import chargingHero from "@/assets/pages/charging-hero.jpg?w=1280&quality=65&format=webp";
+import bikesGuide from "@/assets/guides/electric-bikes-bangladesh.jpg?w=800&format=webp";
 
 const CHG_TITLE = "EV Charging Stations in Bangladesh 2026 | BanglaEV";
 const CHG_DESC =

@@ -38,3 +38,6 @@ dist-ssr
 
 # SSR check artifacts
 logs/
+
+# Local Netlify folder
+.netlify

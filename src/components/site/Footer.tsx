@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Zap, Facebook, Youtube, Instagram } from "lucide-react";
+import { resetConsent } from "@/lib/consent";
 
 export function Footer() {
   return (
@@ -139,6 +140,9 @@ export function Footer() {
             <Link to="/terms" className="hover:text-primary">
               Terms
             </Link>
+            <button type="button" onClick={resetConsent} className="hover:text-primary">
+              Cookie settings
+            </button>
           </p>
         </div>
       </div>

@@ -20,7 +20,7 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ModelsRouteImport } from './routes/models'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SitemapMainDotxmlRouteImport } from './routes/sitemap-main[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated/saved'
 import { Route as BrandsBrandRouteImport } from './routes/brands.$brand'
@@ -86,9 +86,9 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const SitemapMainDotxmlRoute = SitemapMainDotxmlRouteImport.update({
+  id: '/sitemap-main.xml',
+  path: '/sitemap-main.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -154,7 +154,7 @@ export interface FileRoutesByFullPath {
   '/models': typeof ModelsRouteWithChildren
   '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap-main.xml': typeof SitemapMainDotxmlRoute
   '/terms': typeof TermsRoute
   '/saved': typeof AuthenticatedSavedRoute
   '/brands/$brand': typeof BrandsBrandRoute
@@ -174,7 +174,7 @@ export interface FileRoutesByTo {
   '/charging': typeof ChargingRoute
   '/compare': typeof CompareRoute
   '/privacy': typeof PrivacyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap-main.xml': typeof SitemapMainDotxmlRoute
   '/terms': typeof TermsRoute
   '/saved': typeof AuthenticatedSavedRoute
   '/brands/$brand': typeof BrandsBrandRoute
@@ -199,7 +199,7 @@ export interface FileRoutesById {
   '/models': typeof ModelsRouteWithChildren
   '/news': typeof NewsRouteWithChildren
   '/privacy': typeof PrivacyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap-main.xml': typeof SitemapMainDotxmlRoute
   '/terms': typeof TermsRoute
   '/_authenticated/saved': typeof AuthenticatedSavedRoute
   '/brands/$brand': typeof BrandsBrandRoute
@@ -224,7 +224,7 @@ export interface FileRouteTypes {
     | '/models'
     | '/news'
     | '/privacy'
-    | '/sitemap.xml'
+    | '/sitemap-main.xml'
     | '/terms'
     | '/saved'
     | '/brands/$brand'
@@ -244,7 +244,7 @@ export interface FileRouteTypes {
     | '/charging'
     | '/compare'
     | '/privacy'
-    | '/sitemap.xml'
+    | '/sitemap-main.xml'
     | '/terms'
     | '/saved'
     | '/brands/$brand'
@@ -268,7 +268,7 @@ export interface FileRouteTypes {
     | '/models'
     | '/news'
     | '/privacy'
-    | '/sitemap.xml'
+    | '/sitemap-main.xml'
     | '/terms'
     | '/_authenticated/saved'
     | '/brands/$brand'
@@ -293,7 +293,7 @@ export interface RootRouteChildren {
   ModelsRoute: typeof ModelsRouteWithChildren
   NewsRoute: typeof NewsRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SitemapMainDotxmlRoute: typeof SitemapMainDotxmlRoute
   TermsRoute: typeof TermsRoute
   BrandsBrandRoute: typeof BrandsBrandRoute
   GuideBestElectricBikesBangladeshRoute: typeof GuideBestElectricBikesBangladeshRoute
@@ -378,11 +378,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
+    '/sitemap-main.xml': {
+      id: '/sitemap-main.xml'
+      path: '/sitemap-main.xml'
+      fullPath: '/sitemap-main.xml'
+      preLoaderRoute: typeof SitemapMainDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -518,7 +518,7 @@ const rootRouteChildren: RootRouteChildren = {
   ModelsRoute: ModelsRouteWithChildren,
   NewsRoute: NewsRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SitemapMainDotxmlRoute: SitemapMainDotxmlRoute,
   TermsRoute: TermsRoute,
   BrandsBrandRoute: BrandsBrandRoute,
   GuideBestElectricBikesBangladeshRoute: GuideBestElectricBikesBangladeshRoute,

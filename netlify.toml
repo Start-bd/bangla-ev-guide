@@ -7,3 +7,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The live sitemap is generated on request from the database
+# (src/routes/sitemap-main[.]xml.ts), so new models and news posts appear
+# automatically. /sitemap.xml is forced to redirect there so that a static
+# sitemap.xml written at build time (e.g. by the Netlify Sitemap plugin)
+# can never hide it.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-main.xml"
+  status = 301
+  force = true

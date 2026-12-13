@@ -6,7 +6,7 @@ import { ModelCard } from "@/components/site/ModelCard";
 import { DataSourceNotice } from "@/components/site/DataSourceNotice";
 import { isLocalFallbackRecord } from "@/lib/data-source";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
-import modelsHero from "@/assets/pages/models-hero.jpg";
+import modelsHero from "@/assets/pages/models-hero.jpg?w=1600&format=webp";
 
 const allQO = queryOptions({ queryKey: ["models", "all"], queryFn: () => getAllModels() });
 

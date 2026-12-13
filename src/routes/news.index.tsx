@@ -5,7 +5,7 @@ import { getPosts } from "@/lib/posts.functions";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
 import { DataSourceNotice } from "@/components/site/DataSourceNotice";
 import { isLocalFallbackRecord } from "@/lib/data-source";
-import newsHero from "@/assets/pages/news-hero.jpg";
+import newsHero from "@/assets/pages/news-hero.jpg?w=1600&format=webp";
 
 const postsQO = queryOptions({
   queryKey: ["posts", 50],
@@ -13,7 +13,8 @@ const postsQO = queryOptions({
 });
 
 const NEWS_TITLE = "EV ও অটো খবর — বাংলাদেশ | BanglaEV";
-const NEWS_DESC = "ইলেকট্রিক গাড়ি, BYD, চার্জিং, EV পলিসি — বাংলাদেশের সর্বশেষ অটো খবর ও রিভিউ।";
+const NEWS_DESC =
+  "ইলেকট্রিক গাড়ি, BYD, চার্জিং স্টেশন ও EV পলিসি — বাংলাদেশের সর্বশেষ অটো খবর, দাম আপডেট, টেস্ট ড্রাইভ রিভিউ ও কেনার পরামর্শ বাংলায় পড়ুন।";
 
 export const Route = createFileRoute("/news/")({
   head: () => ({

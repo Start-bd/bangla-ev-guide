@@ -17,6 +17,8 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { authorLd } from "@/lib/seo";
+import { GTAG_BOOTSTRAP } from "@/lib/consent";
+import { CookieConsent } from "@/components/site/CookieConsent";
 
 function NotFoundComponent() {
   return (
@@ -92,14 +94,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "BanglaEV" },
 
       { property: "og:locale", content: "bn_BD" },
-      { property: "og:locale:alternate", content: "en_US" },
       // og:image / twitter:image are set per-leaf-route via ogMeta() in src/lib/seo.ts.
       // Setting them here would override every child page's share preview.
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+      { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     ],
     scripts: [
       {
@@ -155,8 +157,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         async: true,
       },
       {
-        children:
-          "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HQRD29M3GS');",
+        // Consent Mode v2: analytics cookies stay off until the visitor accepts.
+        children: GTAG_BOOTSTRAP,
       },
     ],
   }),
@@ -215,6 +217,7 @@ function RootComponent() {
         </main>
         <Footer />
       </div>
+      <CookieConsent />
     </QueryClientProvider>
   );
 }
