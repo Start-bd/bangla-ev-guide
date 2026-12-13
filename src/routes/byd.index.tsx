@@ -11,7 +11,7 @@ import { DataSourceNotice } from "@/components/site/DataSourceNotice";
 import { isLocalFallbackRecord } from "@/lib/data-source";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
 import { ssrLog } from "@/lib/ssr-logger";
-import bydHero from "@/assets/pages/byd-hero.jpg";
+import bydHero from "@/assets/pages/byd-hero.jpg?w=1600&format=webp";
 
 const bydQO = queryOptions({ queryKey: ["models", "byd"], queryFn: () => getBydModels() });
 

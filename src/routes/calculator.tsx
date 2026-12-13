@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CostCalculator } from "@/components/site/CostCalculator";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
-import calcHero from "@/assets/pages/calculator-hero.jpg";
+import calcHero from "@/assets/pages/calculator-hero.jpg?w=1600&format=webp";
 
 const CALC_TITLE = "EV vs Petrol Cost Calculator Bangladesh | BanglaEV";
 const CALC_DESC =
-  "ইলেকট্রিক গাড়ি বনাম পেট্রোল — আপনার দৈনিক ড্রাইভিং দিয়ে মাসিক ও বার্ষিক সাশ্রয় হিসাব করুন।";
+  "ইলেকট্রিক গাড়ি বনাম পেট্রোল — আপনার দৈনিক ড্রাইভিং, বিদ্যুৎ ট্যারিফ ও জ্বালানির দাম দিয়ে বাংলাদেশে মাসিক ও বার্ষিক খরচ এবং সাশ্রয় সহজে হিসাব করুন।";
 
 export const Route = createFileRoute("/calculator")({
   head: () => ({

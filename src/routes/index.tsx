@@ -8,13 +8,13 @@ import { DataSourceNotice } from "@/components/site/DataSourceNotice";
 import { CostCalculator } from "@/components/site/CostCalculator";
 import { isLocalFallbackRecord } from "@/lib/data-source";
 import { localeLinks, ogMeta } from "@/lib/seo";
-import heroCar from "@/assets/hero-car.jpg";
-import whyEv from "@/assets/why-ev.jpg";
-import news1 from "@/assets/news/news-1.jpg";
-import news2 from "@/assets/news/news-2.jpg";
-import news3 from "@/assets/news/news-3.jpg";
-import news4 from "@/assets/news/news-4.jpg";
-import bikesGuide from "@/assets/guides/electric-bikes-bangladesh.jpg";
+import heroCar from "@/assets/hero-car.jpg?w=1600&format=webp";
+import whyEv from "@/assets/why-ev.jpg?w=1000&format=webp";
+import news1 from "@/assets/news/news-1.jpg?w=800&format=webp";
+import news2 from "@/assets/news/news-2.jpg?w=800&format=webp";
+import news3 from "@/assets/news/news-3.jpg?w=800&format=webp";
+import news4 from "@/assets/news/news-4.jpg?w=800&format=webp";
+import bikesGuide from "@/assets/guides/electric-bikes-bangladesh.jpg?w=800&format=webp";
 const NEWS_FALLBACKS = [news1, news2, news3, news4];
 
 const featuredQO = queryOptions({

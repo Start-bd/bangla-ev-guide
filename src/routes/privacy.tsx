@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
-import privacyHero from "@/assets/pages/privacy-hero.jpg";
+import privacyHero from "@/assets/pages/privacy-hero.jpg?w=1600&format=webp";
 
 export const Route = createFileRoute("/privacy")({
   head: () => {
@@ -56,7 +56,9 @@ function PrivacyPage() {
 
       <h2 className="mt-8 text-2xl font-bold">কুকি</h2>
       <p className="mt-3">
-        ব্রাউজিং অভিজ্ঞতা উন্নত করার জন্য অপরিহার্য কুকি ব্যবহৃত হয়। ব্রাউজার সেটিংস থেকে আপনি কুকি
+        ব্রাউজিং অভিজ্ঞতা উন্নত করার জন্য অপরিহার্য কুকি ব্যবহৃত হয়। সাইট ব্যবহারের পরিসংখ্যানের
+        জন্য Google Analytics কুকি শুধুমাত্র আপনার সম্মতি দেওয়ার পরেই চালু হয়। ফুটারের “Cookie
+        settings” থেকে যেকোনো সময় আপনার পছন্দ পরিবর্তন করতে পারেন, অথবা ব্রাউজার সেটিংস থেকে কুকি
         নিষ্ক্রিয় করতে পারেন।
       </p>
 

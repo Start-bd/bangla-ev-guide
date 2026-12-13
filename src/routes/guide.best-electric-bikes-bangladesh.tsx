@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { localeLinks, ogMeta, breadcrumbLd, absUrl, ogImage } from "@/lib/seo";
-import heroImg from "@/assets/guides/electric-bikes-bangladesh.jpg";
+import heroImg from "@/assets/guides/electric-bikes-bangladesh.jpg?w=1280&quality=70&format=webp";
+import heroShareImg from "@/assets/guides/electric-bikes-bangladesh.jpg";
 
 const PATH = "/guide/best-electric-bikes-bangladesh";
 const TITLE = "বাংলাদেশে সেরা ইলেকট্রিক বাইক (২০২৬) — ক্রয়ের গাইড | BanglaEV";
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/guide/best-electric-bikes-bangladesh")({
         description: DESC,
         path: PATH,
         type: "article",
-        image: heroImg,
+        image: heroShareImg,
         imageAlt: HERO_ALT,
       }),
     ],
@@ -74,7 +75,7 @@ export const Route = createFileRoute("/guide/best-electric-bikes-bangladesh")({
             name: "BanglaEV",
             logo: { "@type": "ImageObject", url: "https://banglaev.com/favicon.png" },
           },
-          image: [ogImage(heroImg)],
+          image: [ogImage(heroShareImg)],
           mainEntityOfPage: absUrl(PATH),
           inLanguage: "bn",
         }),

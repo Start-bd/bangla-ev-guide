@@ -5,11 +5,11 @@ import { useState } from "react";
 import { Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { submitLead } from "@/lib/leads.functions";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
-import aboutHero from "@/assets/pages/about-hero.jpg";
+import aboutHero from "@/assets/pages/about-hero.jpg?w=1600&format=webp";
 
 const ABOUT_TITLE = "আমাদের সম্পর্কে — BanglaEV";
 const ABOUT_DESC =
-  "BanglaEV বাংলাদেশের স্বাধীন EV রিসার্চ ও তথ্য প্ল্যাটফর্ম। যোগাযোগ ও বিজ্ঞাপন পার্টনারশিপের তথ্য।";
+  "BanglaEV বাংলাদেশের স্বাধীন ইলেকট্রিক গাড়ি রিসার্চ ও তথ্য প্ল্যাটফর্ম। আমাদের লক্ষ্য, টিম, যোগাযোগ এবং বিজ্ঞাপন ও পার্টনারশিপের বিস্তারিত তথ্য।";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -105,9 +105,20 @@ function ContactForm() {
   const submit = useServerFn(submitLead);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  // Spam protection: a hidden honeypot field plus the time the form was shown.
+  const [honeypot, setHoneypot] = useState("");
+  const [openedAt] = useState(() => Date.now());
 
   const m = useMutation({
-    mutationFn: () => submit({ data: { ...form, source: "/about" } }),
+    mutationFn: () =>
+      submit({
+        data: {
+          ...form,
+          source: "/about",
+          website: honeypot,
+          elapsedMs: Math.max(0, Math.round(Date.now() - openedAt)),
+        },
+      }),
     onSuccess: () => setDone(true),
   });
 
@@ -129,9 +140,23 @@ function ContactForm() {
         e.preventDefault();
         m.mutate();
       }}
-      className="space-y-4 rounded-2xl border border-border bg-card p-6"
+      className="relative space-y-4 rounded-2xl border border-border bg-card p-6"
     >
       <h3 className="text-xl font-bold">যোগাযোগ ফর্ম</h3>
+      {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Website
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </label>
+      </div>
       <Field
         label="নাম"
         value={form.name}

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
-import termsHero from "@/assets/pages/terms-hero.jpg";
+import termsHero from "@/assets/pages/terms-hero.jpg?w=1600&format=webp";
 
 export const Route = createFileRoute("/terms")({
   head: () => {
