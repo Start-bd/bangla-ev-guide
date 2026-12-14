@@ -82,24 +82,20 @@ const copy = {
   en: { eyebrow: "Starting price", details: "View details" },
 };
 
+const BYD_TITLE = "BYD গাড়ির দাম বাংলাদেশে ২০২৬ | Atto 3, Seal, Sealion";
+// Update the "from" price here whenever the BYD distributor changes prices.
+const BYD_DESC =
+  "BYD Atto 3, Seal 5, Seal 6, Sealion 5 ও Sealion 6-এর দাম ৳৩৬.৯ লাখ থেকে। অফিসিয়াল বনাম গ্রে-ইমপোর্ট দাম, রেঞ্জ ও শোরুমের তথ্য।";
+
 export const Route = createFileRoute("/byd/")({
   validateSearch: (search: Record<string, unknown>): { lang?: "en" } =>
     search.lang === "en" ? { lang: "en" } : {},
 
   head: () => ({
     meta: [
-      { title: "BYD Car Price in Bangladesh 2026 — Seal, Sealion 6, Atto 3" },
-      {
-        name: "description",
-        content:
-          "BYD car price in Bangladesh 2026 — আপডেটেড প্রাইস গাইড: Sealion 6 ৳৬৪.৯ লাখ, Seal ৳৮৯.৯ লাখ, Atto 3 ও Dolphin আপডেট, সাথে স্পেসিফিকেশন ও শোরুম।",
-      },
-      ...ogMeta({
-        title: "BYD Car Price in Bangladesh 2026 — Seal, Sealion 6, Atto 3",
-        description:
-          "BYD-এর সব মডেলের আপডেটেড দাম: Sealion 6 ৳৬৪.৯ লাখ, Seal ৳৮৯.৯ লাখ। Atto 3 ও Dolphin আপডেট, স্পেসিফিকেশন ও ঢাকার শোরুম লোকেশন।",
-        path: "/byd",
-      }),
+      { title: BYD_TITLE },
+      { name: "description", content: BYD_DESC },
+      ...ogMeta({ title: BYD_TITLE, description: BYD_DESC, path: "/byd" }),
     ],
     links: localeLinks("/byd"),
     scripts: [
@@ -276,14 +272,12 @@ function BydHub() {
           </div>
         ) : (
           <>
-            {models.some((m) => isLocalFallbackRecord(m.id)) && (
-              <DataSourceNotice kind="models" />
-            )}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {models.map((m) => (
-              <ModelCard key={m.id} {...m} />
-            ))}
-          </div>
+            {models.some((m) => isLocalFallbackRecord(m.id)) && <DataSourceNotice kind="models" />}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {models.map((m) => (
+                <ModelCard key={m.id} {...m} />
+              ))}
+            </div>
           </>
         )}
       </section>

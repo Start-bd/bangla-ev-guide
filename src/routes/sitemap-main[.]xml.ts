@@ -50,6 +50,7 @@ export const Route = createFileRoute("/sitemap-main.xml")({
           { path: "/compare", changefreq: "weekly", priority: "0.8" },
           { path: "/calculator", changefreq: "monthly", priority: "0.8" },
           { path: "/charging", changefreq: "monthly", priority: "0.7" },
+          { path: "/charging-stations", changefreq: "monthly", priority: "0.7" },
           {
             path: "/guide/best-electric-bikes-bangladesh",
             changefreq: "monthly",

@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BydRouteImport } from './routes/byd'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as ChargingRouteImport } from './routes/charging'
+import { Route as ChargingStationsRouteImport } from './routes/charging-stations'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ModelsRouteImport } from './routes/models'
 import { Route as NewsRouteImport } from './routes/news'
@@ -64,6 +65,11 @@ const CalculatorRoute = CalculatorRouteImport.update({
 const ChargingRoute = ChargingRouteImport.update({
   id: '/charging',
   path: '/charging',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChargingStationsRoute = ChargingStationsRouteImport.update({
+  id: '/charging-stations',
+  path: '/charging-stations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareRoute = CompareRouteImport.update({
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/byd': typeof BydRouteWithChildren
   '/calculator': typeof CalculatorRoute
   '/charging': typeof ChargingRoute
+  '/charging-stations': typeof ChargingStationsRoute
   '/compare': typeof CompareRoute
   '/models': typeof ModelsRouteWithChildren
   '/news': typeof NewsRouteWithChildren
@@ -172,6 +179,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/calculator': typeof CalculatorRoute
   '/charging': typeof ChargingRoute
+  '/charging-stations': typeof ChargingStationsRoute
   '/compare': typeof CompareRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap-main.xml': typeof SitemapMainDotxmlRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/byd': typeof BydRouteWithChildren
   '/calculator': typeof CalculatorRoute
   '/charging': typeof ChargingRoute
+  '/charging-stations': typeof ChargingStationsRoute
   '/compare': typeof CompareRoute
   '/models': typeof ModelsRouteWithChildren
   '/news': typeof NewsRouteWithChildren
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/byd'
     | '/calculator'
     | '/charging'
+    | '/charging-stations'
     | '/compare'
     | '/models'
     | '/news'
@@ -242,6 +252,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/calculator'
     | '/charging'
+    | '/charging-stations'
     | '/compare'
     | '/privacy'
     | '/sitemap-main.xml'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/byd'
     | '/calculator'
     | '/charging'
+    | '/charging-stations'
     | '/compare'
     | '/models'
     | '/news'
@@ -289,6 +301,7 @@ export interface RootRouteChildren {
   BydRoute: typeof BydRouteWithChildren
   CalculatorRoute: typeof CalculatorRoute
   ChargingRoute: typeof ChargingRoute
+  ChargingStationsRoute: typeof ChargingStationsRoute
   CompareRoute: typeof CompareRoute
   ModelsRoute: typeof ModelsRouteWithChildren
   NewsRoute: typeof NewsRouteWithChildren
@@ -348,6 +361,13 @@ declare module '@tanstack/react-router' {
       path: '/charging'
       fullPath: '/charging'
       preLoaderRoute: typeof ChargingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/charging-stations': {
+      id: '/charging-stations'
+      path: '/charging-stations'
+      fullPath: '/charging-stations'
+      preLoaderRoute: typeof ChargingStationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare': {
@@ -514,6 +534,7 @@ const rootRouteChildren: RootRouteChildren = {
   BydRoute: BydRouteWithChildren,
   CalculatorRoute: CalculatorRoute,
   ChargingRoute: ChargingRoute,
+  ChargingStationsRoute: ChargingStationsRoute,
   CompareRoute: CompareRoute,
   ModelsRoute: ModelsRouteWithChildren,
   NewsRoute: NewsRouteWithChildren,

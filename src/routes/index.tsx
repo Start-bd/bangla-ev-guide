@@ -26,9 +26,9 @@ const postsQO = queryOptions({
   queryFn: () => getPosts({ data: { limit: 4 } }),
 });
 
-const HOME_TITLE = "BanglaEV — বাংলাদেশের ইলেকট্রিক গাড়ির গাইড";
+const HOME_TITLE = "বাংলাদেশে ইলেকট্রিক গাড়ির দাম ২০২৬ | BanglaEV";
 const HOME_DESC =
-  "বাংলাদেশে ইলেকট্রিক গাড়ি কিনুন: BYD, MG, Hyundai, Kia, Tesla, Neta, Zeekr — সকল EV-এর দাম, রিভিউ ও তুলনা এক জায়গায়।";
+  "BYD, MG, GAC, Deepal সহ ৫০+ ইলেকট্রিক ও হাইব্রিড গাড়ির দাম, রেঞ্জ ও তুলনা। ৳৮.৫ লাখ থেকে শুরু। চার্জিং, ট্যাক্স ও কেনার গাইড এক জায়গায়।";
 
 // Short, quotable buyer Q&A — drives both the visible FAQ section and FAQPage JSON-LD.
 const FAQS: { q: string; a: string }[] = [

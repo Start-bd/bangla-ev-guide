@@ -12,9 +12,9 @@ const postsQO = queryOptions({
   queryFn: () => getPosts({ data: { limit: 50 } }),
 });
 
-const NEWS_TITLE = "EV ও অটো খবর — বাংলাদেশ | BanglaEV";
+const NEWS_TITLE = "EV খবর বাংলাদেশ | নতুন গাড়ি, দাম ও লঞ্চ";
 const NEWS_DESC =
-  "ইলেকট্রিক গাড়ি, BYD, চার্জিং স্টেশন ও EV পলিসি — বাংলাদেশের সর্বশেষ অটো খবর, দাম আপডেট, টেস্ট ড্রাইভ রিভিউ ও কেনার পরামর্শ বাংলায় পড়ুন।";
+  "বাংলাদেশে নতুন ইলেকট্রিক গাড়ির লঞ্চ, দাম পরিবর্তন, চার্জিং নেটওয়ার্ক ও নীতিমালার সর্বশেষ খবর।";
 
 export const Route = createFileRoute("/news/")({
   head: () => ({
