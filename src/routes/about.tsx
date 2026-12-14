@@ -7,9 +7,9 @@ import { submitLead } from "@/lib/leads.functions";
 import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
 import aboutHero from "@/assets/pages/about-hero.jpg?w=1600&format=webp";
 
-const ABOUT_TITLE = "আমাদের সম্পর্কে — BanglaEV";
+const ABOUT_TITLE = "আমাদের সম্পর্কে | BanglaEV";
 const ABOUT_DESC =
-  "BanglaEV বাংলাদেশের স্বাধীন ইলেকট্রিক গাড়ি রিসার্চ ও তথ্য প্ল্যাটফর্ম। আমাদের লক্ষ্য, টিম, যোগাযোগ এবং বিজ্ঞাপন ও পার্টনারশিপের বিস্তারিত তথ্য।";
+  "BanglaEV বাংলাদেশের ইলেকট্রিক গাড়ির স্বাধীন গাইড। দাম ও তথ্য অফিসিয়াল ডিস্ট্রিবিউটর ও যাচাইযোগ্য সূত্র থেকে সংগ্রহ করা।";
 
 export const Route = createFileRoute("/about")({
   head: () => ({

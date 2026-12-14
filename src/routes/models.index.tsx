@@ -10,9 +10,9 @@ import modelsHero from "@/assets/pages/models-hero.jpg?w=1600&format=webp";
 
 const allQO = queryOptions({ queryKey: ["models", "all"], queryFn: () => getAllModels() });
 
-const MODELS_TITLE = "Electric Cars in Bangladesh 2026 — Price & Specs | BanglaEV";
+const MODELS_TITLE = "সকল ইলেকট্রিক গাড়ি ও দাম বাংলাদেশে | BanglaEV";
 const MODELS_DESC =
-  "বাংলাদেশে উপলব্ধ সকল ইলেকট্রিক গাড়ির তালিকা: BYD, MG, Hyundai, Kia, Tesla, Neta, Zeekr, Deepal — দাম, রেঞ্জ ও স্পেসিফিকেশন এক জায়গায়।";
+  "বাজেট, ব্র্যান্ড ও বডি টাইপ দিয়ে খুঁজুন। সম্পূর্ণ ইলেকট্রিক, প্লাগ-ইন হাইব্রিড ও রেঞ্জ-এক্সটেন্ডার গাড়ির হালনাগাদ দাম ও স্পেসিফিকেশন।";
 
 export const Route = createFileRoute("/models/")({
   head: () => ({
@@ -116,11 +116,11 @@ function ModelsBrowse() {
             {filtered.some((m) => isLocalFallbackRecord(m.id)) && (
               <DataSourceNotice kind="models" />
             )}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((m) => (
-              <ModelCard key={m.id} {...m} />
-            ))}
-          </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((m) => (
+                <ModelCard key={m.id} {...m} />
+              ))}
+            </div>
           </>
         )}
 

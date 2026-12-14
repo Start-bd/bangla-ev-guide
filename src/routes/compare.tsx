@@ -9,9 +9,9 @@ import { Zap, X } from "lucide-react";
 
 const allQO = queryOptions({ queryKey: ["models", "all"], queryFn: () => getAllModels() });
 
-const CMP_TITLE = "Compare Electric Cars Bangladesh 2026 | BanglaEV";
+const CMP_TITLE = "ইলেকট্রিক গাড়ি তুলনা করুন | দাম, রেঞ্জ, ব্যাটারি";
 const CMP_DESC =
-  "যে কোনো ব্র্যান্ডের ইলেকট্রিক গাড়ি পাশাপাশি তুলনা করুন — BYD, MG, Hyundai, Kia, Tesla, Neta, Zeekr। দাম, রেঞ্জ, ব্যাটারি ও স্পেসিফিকেশন।";
+  "দুই বা তিনটি EV পাশাপাশি তুলনা করুন — দাম, রেঞ্জ, ব্যাটারি ও চার্জিং। Atto 3 বনাম Corolla Cross সহ জনপ্রিয় তুলনা দেখুন।";
 
 export const Route = createFileRoute("/compare")({
   head: () => ({

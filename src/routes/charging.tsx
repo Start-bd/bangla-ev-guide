@@ -4,9 +4,9 @@ import { localeLinks, ogMeta, breadcrumbLd } from "@/lib/seo";
 import chargingHero from "@/assets/pages/charging-hero.jpg?w=1280&quality=65&format=webp";
 import bikesGuide from "@/assets/guides/electric-bikes-bangladesh.jpg?w=800&format=webp";
 
-const CHG_TITLE = "EV Charging Stations in Bangladesh 2026 | BanglaEV";
+const CHG_TITLE = "বাংলাদেশে EV চার্জিং স্টেশন ও হোম চার্জার গাইড";
 const CHG_DESC =
-  "বাংলাদেশে EV চার্জিং স্টেশন: ১৪+ পাবলিক স্টেশন, ২০২৬-এর লক্ষ্য ১,২০০। হোম চার্জিং, BERC ট্যারিফ ৳৭.৬৪/kWh — সম্পূর্ণ গাইড।";
+  "ঢাকা ও সারাদেশের চার্জিং স্টেশন, হোম চার্জার সেটআপ, খরচ ও সময়। চার্জার আমদানিতে এখন ০% শুল্ক।";
 
 const CHG_FAQS = [
   { q: "বাসায় চার্জ করা যাবে?", a: "হ্যাঁ। ৭kW ওয়ালবক্স দিয়ে সারারাতে ফুল চার্জ।" },
