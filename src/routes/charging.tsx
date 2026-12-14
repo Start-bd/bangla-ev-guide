@@ -104,7 +104,15 @@ function ChargingPage() {
 
       <section className="bg-muted/40 py-16">
         <div className="container-page">
-          <h2 className="mb-6 text-2xl font-bold">ঢাকার পরিচিত চার্জিং লোকেশন</h2>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-2xl font-bold">ঢাকার পরিচিত চার্জিং লোকেশন</h2>
+            <Link
+              to="/charging-stations"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              <MapPin className="h-4 w-4" /> কাছের স্টেশন খুঁজুন
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
             {stations.map((s) => (
               <div
