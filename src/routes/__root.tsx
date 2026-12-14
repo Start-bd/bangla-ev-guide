@@ -17,7 +17,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { authorLd } from "@/lib/seo";
-import { GTAG_BOOTSTRAP } from "@/lib/consent";
+import { GTAG_BOOTSTRAP, GTAG_DEFERRED_LOADER } from "@/lib/consent";
 import { CookieConsent } from "@/components/site/CookieConsent";
 
 function NotFoundComponent() {
@@ -102,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
     scripts: [
       {
@@ -153,12 +154,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         }),
       },
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-HQRD29M3GS",
-        async: true,
-      },
-      {
         // Consent Mode v2: analytics cookies stay off until the visitor accepts.
         children: GTAG_BOOTSTRAP,
+      },
+      {
+        // Load gtag.js only after the page has finished loading so its ~190 KB
+        // does not compete with the page itself. Calls made before then are
+        // queued in dataLayer by GTAG_BOOTSTRAP and sent once it loads.
+        children: GTAG_DEFERRED_LOADER,
       },
     ],
   }),

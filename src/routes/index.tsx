@@ -89,10 +89,21 @@ export const Route = createFileRoute("/")({
     scripts: [faqLd],
   }),
 
-  loader: ({ context }) => {
-    context.queryClient.ensureQueryData(featuredQO);
-    context.queryClient.ensureQueryData(postsQO);
+  // Await the data so the server sends the full page in one go. Without the
+  // await, the featured-models and news sections stream in after the shell and
+  // push the footer down (Lighthouse CLS ~0.75 on mobile).
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(featuredQO),
+      context.queryClient.ensureQueryData(postsQO),
+    ]);
   },
+  // The home page HTML is the same for every visitor (auth is client-side), so
+  // let Netlify's CDN cache it and refresh it in the background.
+  headers: () => ({
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Netlify-CDN-Cache-Control": "public, durable, max-age=300, stale-while-revalidate=86400",
+  }),
   component: HomePage,
 });
 
@@ -144,14 +155,19 @@ function HomePage() {
 
           <div className="relative hidden md:block">
             <div className="absolute -inset-10 rounded-full bg-primary/20 blur-3xl" />
-            <img
-              src={heroCar}
-              alt="Electric cars in Bangladesh at sunset"
-              width={1920}
-              height={1088}
-              fetchPriority="high"
-              className="relative rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
-            />
+            {/* Hidden on mobile: <picture> with a media-gated source keeps phones
+                from downloading the 89 KB image they never show. */}
+            <picture>
+              <source media="(min-width: 768px)" srcSet={heroCar} />
+              <img
+                src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                alt="Electric cars in Bangladesh at sunset"
+                width={1920}
+                height={1088}
+                fetchPriority="high"
+                className="relative h-auto w-full rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
+              />
+            </picture>
           </div>
         </div>
       </section>
