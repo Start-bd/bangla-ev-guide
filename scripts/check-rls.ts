@@ -4,7 +4,9 @@ const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
 const ANON_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 if (!SUPABASE_URL || !ANON_KEY) {
-  console.error("Missing VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY. Set them as CI secrets.");
+  console.error(
+    "Missing VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY. Set them as CI secrets.",
+  );
   process.exit(1);
 }
 
@@ -66,9 +68,7 @@ for (const check of CHECKS) {
         : `anonymous SELECT returned HTTP 200 (${rows} rows); ${check.why}. Remove anon SELECT grants/policies unless access is intentional.`;
     } else {
       ok = status === 200;
-      detail = ok
-        ? "public read works"
-        : `expected public read, got HTTP ${status}: ${snippet}`;
+      detail = ok ? "public read works" : `expected public read, got HTTP ${status}: ${snippet}`;
     }
   } catch (error) {
     status = error instanceof Error ? error.message : String(error);
@@ -99,11 +99,16 @@ const report = [
 ].join("\n");
 
 await mkdir("logs", { recursive: true });
-await writeFile("logs/rls-check.log", results.map((result) => `${result.table}: ${result.detail}`).join("\n") + "\n");
+await writeFile(
+  "logs/rls-check.log",
+  results.map((result) => `${result.table}: ${result.detail}`).join("\n") + "\n",
+);
 await writeFile("logs/rls-report.md", `${report}\n`);
 
 if (failures.length > 0) {
-  console.error(`\nRLS regression check failed: ${failures.map((result) => result.table).join(", ")}`);
+  console.error(
+    `\nRLS regression check failed: ${failures.map((result) => result.table).join(", ")}`,
+  );
   process.exit(1);
 }
 
