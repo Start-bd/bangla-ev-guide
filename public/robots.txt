@@ -32,4 +32,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://banglaev.com/sitemap.xml
+Sitemap: https://banglaev.com/sitemap-main.xml

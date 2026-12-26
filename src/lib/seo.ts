@@ -3,13 +3,17 @@ export const SITE_URL = (() => {
   try {
     // Node.js
     if (typeof process !== "undefined" && process.env?.SITE_URL) return process.env.SITE_URL;
-  } catch {}
+  } catch {
+    /* fall through to import.meta.env */
+  }
 
   try {
-    // Vite / browser build-time env (import.meta.env may not be typed here)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if (typeof import.meta !== "undefined" && (import.meta as any).env?.SITE_URL) return (import.meta as any).env.SITE_URL;
-  } catch {}
+    // Vite / browser build-time env
+    const metaEnv = (import.meta as ImportMeta & { env?: Record<string, string> }).env;
+    if (typeof import.meta !== "undefined" && metaEnv?.SITE_URL) return metaEnv.SITE_URL;
+  } catch {
+    /* fall through to default */
+  }
 
   return "https://banglaev.com";
 })();
@@ -19,28 +23,27 @@ export const SITE_URL = (() => {
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.jpg`;
 
 /**
- * Build canonical + bn/en/x-default hreflang link entries for a route path.
+ * Build the canonical link entry for a route path.
  * Pass a path starting with "/", e.g. "/about" or `/byd/${"slug"}`.
- * This function now safely composes URLs using the WHATWG URL API so it
- * correctly handles incoming paths that already contain query strings.
+ *
+ * The site is Bangla-only today, so no hreflang alternates are emitted —
+ * advertising an `?lang=en` version that serves the same Bangla content
+ * (and canonicalises back to it) sends search engines conflicting signals.
+ * Re-add bn/en/x-default alternates here once a real English version exists.
  */
 export function localeLinks(path: string) {
   const url = new URL(path, SITE_URL);
-  const bn = url.toString();
-  const enUrl = new URL(bn);
-  enUrl.searchParams.set("lang", "en");
-
-  return [
-    { rel: "canonical", href: bn },
-    { rel: "alternate", hrefLang: "bn", href: bn },
-    { rel: "alternate", hrefLang: "en", href: enUrl.toString() },
-    { rel: "alternate", hrefLang: "x-default", href: bn },
-  ];
+  return [{ rel: "canonical", href: url.toString() }];
 }
 
 export function absUrl(path: string) {
   const url = new URL(path, SITE_URL);
   return url.toString();
+}
+
+/** Serialize JSON-LD for an HTML script element without allowing data to end it. */
+export function serializeJsonLd(value: unknown): string {
+  return (JSON.stringify(value) ?? "null").replace(/</g, "\\u003c");
 }
 
 /**
@@ -97,7 +100,7 @@ export function ogMeta(opts: {
 export function breadcrumbLd(items: Array<{ name: string; path: string }>) {
   return {
     type: "application/ld+json" as const,
-    children: JSON.stringify({
+    children: serializeJsonLd({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: items.map((it, i) => ({

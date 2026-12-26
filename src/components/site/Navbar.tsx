@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Zap, Menu, X, Heart } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/logo-banglaev.png";
+import logo from "@/assets/logo-banglaev.png?w=480&format=webp";
 import { useAuth } from "@/hooks/useAuth";
 import { GoogleSignInButton } from "@/components/site/GoogleSignInButton";
 
