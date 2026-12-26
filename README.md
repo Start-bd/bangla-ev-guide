@@ -41,29 +41,29 @@ Copy `.env.example` to `.env` and fill in the values. Only `VITE_*` variables ar
 
 ### Required for local dev / build
 
-| Variable | Where used | Notes |
-| --- | --- | --- |
-| `VITE_SUPABASE_URL` | Browser + SSR | Your Supabase project URL (e.g. `https://xyz.supabase.co`) |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser + SSR | Supabase `anon` / publishable key — safe to commit in `.env.example`, keep real value out of version control |
-| `VITE_SENTRY_DSN` | Browser error reporting | Optional — leave blank for local/preview builds |
-| `VITE_APP_RELEASE` | Sentry release tag | Optional — set to your deploy version (CI sets this to the commit SHA) |
+| Variable                        | Where used              | Notes                                                                                                        |
+| ------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `VITE_SUPABASE_URL`             | Browser + SSR           | Your Supabase project URL (e.g. `https://xyz.supabase.co`)                                                   |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser + SSR           | Supabase `anon` / publishable key — safe to commit in `.env.example`, keep real value out of version control |
+| `VITE_SENTRY_DSN`               | Browser error reporting | Optional — leave blank for local/preview builds                                                              |
+| `VITE_APP_RELEASE`              | Sentry release tag      | Optional — set to your deploy version (CI sets this to the commit SHA)                                       |
 
 ### Server-side only (SSR / server functions)
 
 These are read from the server-side `.env` and are **not** exposed to the browser. They are also not required for a static/SSR build that falls back to `LOCAL_EV_MODELS` / `LOCAL_POSTS` when Supabase is unreachable.
 
-| Variable | Notes |
-| --- | --- |
-| `SUPABASE_URL` | Server-side Supabase URL (SSR, server functions, middleware). Same value as `VITE_SUPABASE_URL` typically. |
-| `SUPABASE_ANON_KEY` | Server-side Supabase anon key. Same value as `VITE_SUPABASE_PUBLISHABLE_KEY` typically. |
-| `SENTRY_DSN` | Server-side Sentry DSN (used by `scripts/report-ci-failure.ts` during CI). Optional. |
+| Variable            | Notes                                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `SUPABASE_URL`      | Server-side Supabase URL (SSR, server functions, middleware). Same value as `VITE_SUPABASE_URL` typically. |
+| `SUPABASE_ANON_KEY` | Server-side Supabase anon key. Same value as `VITE_SUPABASE_PUBLISHABLE_KEY` typically.                    |
+| `SENTRY_DSN`        | Server-side Sentry DSN (used by `scripts/report-ci-failure.ts` during CI). Optional.                       |
 
 ### Optional
 
-| Variable | Default | Notes |
-| --- | --- | --- |
+| Variable   | Default                | Notes                                                                                                                           |
+| ---------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `SITE_URL` | `https://banglaev.com` | Absolute canonical site URL used for canonical/og links, sitemap. Set for staging builds (e.g. `https://staging.banglaev.com`). |
-| `API_BASE` | — | Base URL for internal API used by placeholder loaders. Optional, rarely needed. |
+| `API_BASE` | —                      | Base URL for internal API used by placeholder loaders. Optional, rarely needed.                                                 |
 
 ### Runtime-injected (do not set manually)
 
